@@ -1,0 +1,337 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+/* ═══════════════════════════════════════════════════════════════════
+   DESIGN TOKENS
+════════════════════════════════════════════════════════════════════ */
+:root {
+    --bg-card: rgba(2, 14, 4, 0.75);
+    --bg-sidebar: rgba(2, 9, 3, 0.97);
+    --border-glow: rgba(0, 255, 65, 0.30);
+    --border-dim: rgba(0, 255, 65, 0.12);
+    --green-bright: #00ff41;
+    --green-mid: #00cc33;
+    --green-dim: #008f11;
+    --text-primary: #b8ffb4;
+    --text-secondary: #00cc33;
+    --font: 'Share Tech Mono', monospace;
+    --grad: linear-gradient(135deg, #00ff41 0%, #008f11 100%);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   BASE — dark foundation behind the canvas
+════════════════════════════════════════════════════════════════════ */
+html,
+body {
+    background: #020502 !important;
+    color: var(--text-primary) !important;
+    font-family: var(--font) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Z-INDEX LAYERS
+   1  → Page background
+   2  → Streamlit content wrappers
+   100→ Sidebar + header   (always on top)
+════════════════════════════════════════════════════════════════════ */
+
+/* All main-area wrappers: transparent + z-index 2 */
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"],
+[data-testid="stAppViewBlockContainer"],
+[data-testid="stMainBlockContainer"],
+section.main,
+.main,
+.block-container,
+[data-testid="stVerticalBlock"],
+[data-testid="stHorizontalBlock"],
+[data-testid="column"],
+.element-container,
+[data-testid="stMarkdownContainer"],
+[data-testid="stPlotlyChart"],
+[data-testid="stDataFrame"],
+[data-testid="metric-container"],
+.stTabs,
+.stAlert {
+    background: transparent !important;
+    background-color: transparent !important;
+    position: relative !important;
+    z-index: 2 !important;
+}
+
+/* Sidebar — opaque dark, above canvas */
+[data-testid="stSidebar"] {
+    background: var(--bg-sidebar) !important;
+    border-right: 1px solid var(--border-dim) !important;
+    font-family: var(--font) !important;
+    position: relative !important;
+    z-index: 100 !important;
+    width: 320px !important;
+    min-width: 280px !important;
+    height: 100vh !important;
+    max-height: 100vh !important;
+    box-sizing: border-box !important;
+    padding-top: 1.5rem !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    touch-action: pan-y !important;
+    overscroll-behavior: contain !important;
+    -webkit-overflow-scrolling: touch !important;
+}
+
+[data-testid="stSidebarUserContent"] {
+    display: block !important;
+    height: calc(100vh - 2rem) !important;
+    max-height: calc(100vh - 2rem) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding-bottom: 2rem !important;
+}
+
+/* Streamlit header toolbar */
+header[data-testid="stHeader"],
+[data-testid="stToolbar"] {
+    background: transparent !important;
+    position: relative !important;
+    z-index: 100 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   SIDEBAR INTERNALS
+════════════════════════════════════════════════════════════════════ */
+[data-testid="stSidebarUserContent"] {
+    padding: 1.5rem 1.25rem !important;
+}
+
+[data-testid="stSidebar"] .stMarkdown,
+[data-testid="stSidebar"] .stMarkdown p,
+[data-testid="stSidebar"] .stMarkdown span,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] label p,
+[data-testid="stSidebar"] .sidebar-label {
+    font-family: var(--font) !important;
+    color: var(--text-primary) !important;
+}
+
+.sidebar-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--text-secondary);
+    margin-bottom: 0.4rem;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   KPI CARDS  — semi-transparent glass with soft glow
+════════════════════════════════════════════════════════════════════ */
+.kpi-card {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-dim);
+    border-left: 4px solid var(--green-bright);
+    border-radius: 12px;
+    padding: 1.25rem;
+    text-align: left;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.55), 0 0 8px rgba(0, 255, 65, 0.06);
+    backdrop-filter: blur(8px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative !important;
+    z-index: 2 !important;
+}
+
+.kpi-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-glow);
+    box-shadow: 0 8px 32px rgba(0, 255, 65, 0.22);
+}
+
+.kpi-value {
+    font-size: 1.85rem;
+    font-weight: 800;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.02em;
+}
+
+.kpi-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-top: 6px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   PREDICTOR BOX
+════════════════════════════════════════════════════════════════════ */
+.pred-box {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-dim);
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(12px);
+    transition: all 0.3s ease;
+    position: relative !important;
+    z-index: 2 !important;
+}
+
+.pred-score {
+    font-size: 4rem;
+    font-weight: 800;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0.5rem 0;
+}
+
+.pred-label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   TABS
+════════════════════════════════════════════════════════════════════ */
+.stTabs [data-baseweb="tab-list"] {
+    background: rgba(0, 15, 2, 0.70) !important;
+    border: 1px solid var(--border-dim);
+    border-radius: 12px;
+    padding: 6px;
+    gap: 6px !important;
+    margin-bottom: 1.5rem;
+    backdrop-filter: blur(8px);
+}
+
+.stTabs [data-baseweb="tab"] {
+    color: var(--text-secondary) !important;
+    border-radius: 8px;
+    font-weight: 600;
+    padding: 8px 18px !important;
+    border: none !important;
+    background-color: transparent !important;
+    transition: all 0.2s ease;
+}
+
+.stTabs [data-baseweb="tab"]:hover {
+    color: var(--text-primary) !important;
+    background: rgba(0, 255, 65, 0.06) !important;
+}
+
+.stTabs [aria-selected="true"] {
+    background: var(--grad) !important;
+    color: #000 !important;
+    box-shadow: 0 4px 14px rgba(0, 255, 65, 0.35) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   BUTTONS
+════════════════════════════════════════════════════════════════════ */
+.stButton>button {
+    background: var(--grad) !important;
+    color: #000 !important;
+    font-weight: 700 !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 12px 28px !important;
+    box-shadow: 0 4px 14px rgba(0, 255, 65, 0.40) !important;
+    transition: all 0.2s ease !important;
+    width: 100%;
+    font-family: var(--font) !important;
+}
+
+.stButton>button:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 22px rgba(0, 255, 65, 0.65) !important;
+    filter: brightness(1.1);
+}
+
+.stButton>button:active {
+    transform: translateY(1px) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   INPUTS & SLIDERS
+════════════════════════════════════════════════════════════════════ */
+.stSlider [data-testid="stWidgetLabel"] {
+    font-weight: 600 !important;
+    color: var(--text-primary) !important;
+    font-size: 0.9rem !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   DATA FRAMES
+════════════════════════════════════════════════════════════════════ */
+[data-testid="stDataFrame"] {
+    border: 1px solid var(--border-dim) !important;
+    border-radius: 12px !important;
+    overflow: hidden;
+    backdrop-filter: blur(6px);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   ALERTS
+════════════════════════════════════════════════════════════════════ */
+.stAlert {
+    background: rgba(2, 12, 3, 0.88) !important;
+    border: 1px solid var(--border-dim) !important;
+    border-left: 4px solid var(--green-bright) !important;
+    color: var(--text-primary) !important;
+    border-radius: 12px !important;
+    backdrop-filter: blur(8px);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   MARKDOWN TEXT
+════════════════════════════════════════════════════════════════════ */
+div[data-testid="stMarkdownContainer"] p {
+    color: var(--text-secondary) !important;
+}
+
+div[data-testid="stMarkdownContainer"] h1,
+div[data-testid="stMarkdownContainer"] h2,
+div[data-testid="stMarkdownContainer"] h3 {
+    color: var(--text-primary) !important;
+    font-weight: 700 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   SCROLLBAR
+════════════════════════════════════════════════════════════════════ */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(2, 5, 2, 0.9);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 255, 65, 0.22);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 255, 65, 0.45);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   DIVIDER
+════════════════════════════════════════════════════════════════════ */
+hr {
+    border-color: var(--border-dim) !important;
+    margin: 1.5rem 0 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   BLOCK CONTAINER PADDING
+════════════════════════════════════════════════════════════════════ */
+section.main .block-container {
+    padding: 1.5rem 2rem 2rem !important;
+}
